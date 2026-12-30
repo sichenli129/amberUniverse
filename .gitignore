@@ -1,0 +1,13 @@
+firmware/build/
+firmware/out/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+*.log
+*.bin
+*.elf
+*.zip
+.env*
+*.sqlite*
+*.db
+.DS_Store

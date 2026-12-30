@@ -1,0 +1,206 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>AmberCube · Star Paths</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eeeef5;background:#080a10;font:14px system-ui}main{display:grid;grid-template-columns:1fr 330px;min-height:100dvh}section{position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 48% 50%,#233048,transparent 68%),linear-gradient(#0e111d 58%,#161a25 59%,#06080e);touch-action:none;cursor:grab}section:before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,#ffd39499,#accaff88);opacity:var(--light,.1)}
+header,footer{position:absolute;left:5%;top:5%;font:23px Georgia}header b{color:#ffd299}footer{top:auto;bottom:5%;font:13px system-ui;color:#d2d6e1}
+#rig{position:relative;width:1em;height:1em;font-size:min(31vw,38vh);transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(-20deg);margin-bottom:.39em}
+i,canvas{position:absolute;inset:0;width:100%;height:100%}i{border:1px solid #d9faff99;background:linear-gradient(117deg,#adf3ff26,transparent 22%,#ffffff10 25%,transparent 40%,#619fff14 89%,#c6ffff55);box-shadow:inset 0 0 .03em #b3eeff77,inset 0 0 .12em #74baff22}canvas{background:black;image-rendering:pixelated}
+.case{width:1.65em;left:-.325em;height:.49em;top:1em;border:1px solid #454a54;background:linear-gradient(95deg,#30333b,#101116 74%,#191c22);box-shadow:inset 0 3px 4px #ffffff18,inset 0 -6px 8px #0009;border-radius:4px}
+.case:after{content:'';position:absolute;top:26%;width:100%;height:2px;background:black;box-shadow:0 1px #ffffff18}
+#shadow{position:absolute;top:1.42em;left:-.45em;width:1.9em;height:.38em;background:black;filter:blur(.09em);border-radius:50%;transform:rotateX(90deg)}
+aside{background:#10131b;padding:36px 30px;align-self:center;border-left:1px solid #ffffff12;min-height:100%;display:flex;flex-direction:column;justify-content:center}small,output{color:#ffce93;letter-spacing:1px}h1{font:42px Georgia;margin:9px 0}p{color:#abb3c4;line-height:1.6;font-size:13px}button{color:inherit;background:#202534;border:1px solid #ffffff19;padding:11px 15px;border-radius:9px;cursor:pointer;font:inherit}button:hover,button.active{background:#ffdbac;color:#21180e}nav{display:flex;gap:6px;margin:14px 0}nav button{flex:1}label{margin-top:16px}output{float:right}input{width:100%;accent-color:#ffcd91;margin:12px 0}#raw canvas{position:static;width:min(48vw,55vh);height:auto}#raw{z-index:2} [hidden]{display:none!important}
+@media(max-width:800px){main{display:block}section{height:58svh}#rig{font-size:min(41vw,21vh)}aside{padding:22px}header{font-size:19px}#raw canvas{width:min(60vw,36vh)}}
+.pixel{font:14px Consolas,monospace;--gold:#ffdb81}
+.pixel button,.pixel article,.pixel aside{background:#141632;color:#d1ebff;border:2px solid #65699e;border-radius:0;box-shadow:3px 3px #070820;backdrop-filter:none}
+.pixel button:hover,.pixel button.active{background:#94f5df;color:#101233;border-color:#dffff7}
+.pixel :is(h1,h2,.brand,header){font-family:Consolas,monospace;font-weight:bold;color:#ffdf9b;letter-spacing:-1px;text-shadow:3px 3px #943b71,5px 5px #11122c}
+.pixel :is(p,small,time,footer,article p){font-family:Consolas,monospace}
+.pixel :is(p,footer){color:#c3c7ed}
+.pixel footer,.pixel header{text-shadow:1px 2px #06061f}
+.pixel section{background:radial-gradient(ellipse at 50% 50%,#543d84,transparent 62%),linear-gradient(#101333 58%,#26204a 58%,#0b0a21)}
+.pixel input{accent-color:#6df8dc}
+.pixel #range{height:5px;background:#646397}
+.pixel #range::-webkit-slider-thumb{border-radius:0;background:#ffce80;box-shadow:2px 2px #8c335c}
+.pixel .brand svg{display:none}
+.pixel .brand:before{content:"";width:6px;height:6px;background:#fff3ae;box-shadow:0 -6px #ffd86e,0 -12px #ed8352,0 6px #ffd86e,0 12px #ed8352,-6px 0 #ffcb66,6px 0 #ffcb66;margin:0 8px}
+@media(max-width:480px){.pixel .brand{font-size:15px}.pixel header{gap:4px}}
+#rig canvas{background:transparent}#raw canvas{background:black}</style>
+<main><section id=stage><header><b>✧</b> AmberUniverse</header><div id=rig>
+<div id=shadow></div>
+<i class=case style="transform:translateZ(.58em)"></i>
+<i class=case style="transform:translateZ(-.58em)"></i>
+<i class=case style="width:1.16em;left:-.08em;transform:rotateY(90deg) translateZ(.825em);background:#0d1017"></i>
+<i class=case style="width:1.16em;left:-.08em;transform:rotateY(-90deg) translateZ(.825em)"></i>
+<i class=case style="height:1.16em;top:.42em;transform:rotateX(90deg);background:linear-gradient(115deg,#555967,#161820 70%)"></i>
+<i style="transform:translateZ(-.5em)"></i><i style="transform:rotateY(90deg) translateZ(.5em)"></i><i style="transform:rotateY(-90deg) translateZ(.5em)"></i><i style="transform:rotateX(90deg) translateZ(.5em)"></i>
+<canvas id=sky></canvas><i style="transform:translateZ(.5em)"></i></div><div id=raw hidden></div><footer id=tip>Drag to change your viewing angle</footer></section>
+<aside><small>AMBERCUBE &nbsp; / &nbsp; 01</small><h1>Star Paths</h1><p>12 fictional stars · 1.54″ TFT<br>ESP32-S3 N16R8 · 30 mm prism model</p>
+<nav><button class=active id=glass>Prism</button><button id=tft>Raw TFT</button></nav>
+<label>Viewing angle<output id=deg></output><input id=angle type=range min=-48 max=48 value=20></label>
+<label>Room light<output id=lux></output><input id=room type=range value=12></label>
+<label>Display brightness<output id=power></output><input id=bright type=range value=95></label>
+<nav><button id=orbits class=active aria-pressed=true>Orbits</button><button id=links class=active aria-pressed=true>Links</button></nav><nav><button id=pause>Pause</button><button id=resetBtn>Reset</button></nav>
+<button id=birth>✧　Replay star birth</button>
+<p>Clear prism preview. Empty TFT pixels are black. Real glass may show some backlight. The 240 × 240 grid, optical loss and enclosure proportions are estimates. Raw TFT shows the source before reflection.</p></aside></main>
+<div hidden id=panel></div><input hidden id=range value=11><script>
+
+const $=id=>document.getElementById(id),canvas=$('sky'),ctx=canvas.getContext('2d'),panel=$('panel'),range=$('range')
+const stars=[
+['Origin',0,0,0,'The first light had no name. For a while, it was enough to know where home was.',[]],
+['Pip',-.55,-.19,.14,'A tiny pulse came through the receiver. I answered with two taps on the glass.',[0]],
+['Tideglass',.46,.13,-.19,'At low tide the beach kept a second sky. We walked between the same two stars for an hour.',[0]],
+['Blue Hour',-.27,.24,-.24,'There were seven minutes each evening when the window and the sky turned exactly the same blue.',[1,0]],
+['Aster',.29,-.32,.13,'A seed folded into a letter crossed the winter. By March it had learned the shape of the sun.',[0]],
+['Paper Moon',-.85,.13,-.2,'The little paper lantern outlived three apartments. Its creases still remember the first one.',[1,3]],
+['Solstice',.78,-.16,-.08,'The longest night gave us time to finish drawing the map.',[4,2]],
+['Echo',-.12,-.37,-.12,'Years later I found the recording. In the quiet before the song, someone was laughing.',[1,4]],
+['Ember',.12,.34,.1,'I carried a little of that summer home in a piece of golden resin.',[3,2]],
+['Far Shore',.95,.15,.18,'From here the light we sent in January has only just arrived.',[6,2]],
+['Lumen',-.92,-.11,.22,'We left the porch light on for a traveler who navigated by familiar things.',[5,1]],
+['Afterglow',.59,-.35,.32,'Another year settled into the amber. When I turned it in my palm, the whole sky moved.',[4,6]]]
+const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),stamp=i=>months[i]+' 2026'
+let seed=3000
+function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const bell=()=>rand()+rand()+rand()-1.5
+let w,h,d,unit,back,points=[],yaw=0,pitch=0,z=1,zoom=1,focus=-1,cx=0,cy=0,cz=0,hover=-1,born=0,timer,ambient=false
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+function glow(c,x,y,r,color,a=1){
+ let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+color+','+a+')');g.addColorStop(.32,'rgba('+color+','+a*.36+')');g.addColorStop(1,'rgba('+color+',0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+}
+function resize(){
+ w=h=240;d=1;unit=Math.min(w*.42,h*.79);seed=3000
+ canvas.width=w*d;canvas.height=h*d;
+}
+function rotate(s){
+ let [,x,y,b]=s,X=x*Math.cos(yaw)-b*Math.sin(yaw),B=b*Math.cos(yaw)+x*Math.sin(yaw)
+ return [X,y*Math.cos(pitch)-B*Math.sin(pitch),B*Math.cos(pitch)+y*Math.sin(pitch)]
+}
+let pixel=true,tiles
+window.palette=value=>{
+ pixel=value
+ document.body.classList.toggle('pixel',pixel)
+}
+
+window.palette(true)
+let showing=true
+
+function sprite(c,x,y,r,i,selected,now){
+ const p=Math.max(1,Math.round(r*.5)),cx=Math.round(x),cy=Math.round(y)
+ const palettes=[['#983b64','#ea6354','#ffa748','#ffe582','#fffee1'],['#46338c','#555bcb','#448bee','#51e5ed','#ddffff'],['#872f77','#da5598','#ff9393','#ffd1bc','#fffce7'],['#194870','#188499','#30bea9','#94f2be','#fbffcd']]
+ const col=palettes[i%4]
+ const dot=(a,b,k)=>{c.fillStyle=col[k];c.fillRect(cx+a*p,cy+b*p,p,p)}
+ const ring=(front)=>{for(let j=0;j<90;j++){let a=j*.07;if((a<Math.PI)===front)dot(Math.round(8*Math.cos(a)),Math.round(2*Math.sin(a)-3*Math.cos(a)),front?3:1)}}
+ if(i%3===0)ring(false)
+ for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++){
+  let D=a*a+b*b
+  if(i%3===2){
+   if(Math.abs(a*b)<=2&&Math.abs(a)+Math.abs(b)<=5)dot(a,b,D<3?4:D<10?3:2)
+  }else if(D<=27){
+   let shade=Math.floor(3.6-(a+b)*.28-D*.062)
+   if((b+Math.floor(a/3)+i)%4===0)shade++
+   dot(a,b,Math.max(0,Math.min(4,shade)))
+  }
+ }
+ if(i%3===0)ring(true)
+ if(selected||(!reduced&&Math.floor(now/360+i)%9===0)){dot(5,-6,4);dot(4,-6,3);dot(6,-6,3);dot(5,-5,3);dot(5,-7,3)}
+ if(selected)for(let a of [-1,1])for(let b of [-1,1])for(let j=0;j<3;j++){dot(9*a,(9-j)*b,4);dot((9-j)*a,9*b,4)}
+}
+function drawGuides(c,pts,orbits,links){
+ function dash(path,color,cycle,on){
+  c.fillStyle=color
+  let length=0
+  for(let i=1;i<path.length;i++){
+   const [x,y]=path[i-1],dx=path[i][0]-x,dy=path[i][1]-y,d=Math.hypot(dx,dy)
+   for(let s=Math.ceil(length);s<length+d;s++){
+    if(s%cycle>=on)continue
+    const u=(s-length)/d
+    c.fillRect(Math.round(x+dx*u),Math.round(y+dy*u),1,1)
+   }
+   length+=d
+  }
+ }
+ if(orbits)for(const index of [2,6]){
+  const [,x,y,z]=stars[index],r=Math.hypot(x,y,z)
+  // A perpendicular radius sets the inclination of each guide circle.
+  const tilt=index===2?.52:-.49,v=[-z-y*tilt,x*tilt,x],f=r/Math.hypot(...v)
+  const path=Array.from({length:181},(_,i)=>{
+   const t=i*Math.PI/90,k=Math.cos(t),l=Math.sin(t)*f
+   const [a,b,q]=rotate([null,x*k+v[0]*l,y*k+v[1]*l,z*k+v[2]*l])
+   return [117.6+a*302.4/(3-q),110.4+b*302.4/(3-q)]
+  })
+  dash(path,'#ffcf8cbd',8,4)
+ }
+ if(links)pts.forEach((p,i)=>stars[i][5].forEach(j=>dash([p,pts[j]],'#a5eeffbf',5,2)))
+}
+
+const layers={orbits:true,links:true}
+for(const id of Object.keys(layers)){
+ $(id).onclick=()=>{
+  layers[id]=!layers[id]
+  $(id).classList.toggle('active',layers[id])
+  $(id).setAttribute('aria-pressed',String(layers[id]))
+ }
+}
+function frame(now){
+ let c=ctx,k=reduced?1:.085
+ 
+ z+=(zoom-z)*k
+ let target=rotate(stars[Math.max(0,focus)])
+ cx+=(target[0]-cx)*k;cy+=(target[1]-cy)*k;cz+=(target[2]-cz)*k
+ c.globalCompositeOperation='source-over';c.imageSmoothingEnabled=!pixel;c.clearRect(0,0,w,h)
+ c.globalCompositeOperation='lighter'
+ if(pixel)c.globalCompositeOperation="source-over";points=stars.slice(0,+range.value+1).map((s,i)=>{
+ let [x,y,b]=rotate(s),scale=z*unit*3/(3-b+cz)
+ return [w*(focus<0||w<740?.49:.30)+(x-cx)*scale,h*(focus>=0&&w<740?.20:.46)+(y-cy)*scale,scale/unit]})
+ drawGuides(c,points,layers.orbits,layers.links);let labels=[]
+ points.forEach(([x,y,s],i)=>{
+ let selected=i===hover||focus===i,hot=[0,1,6,8,11].includes(i),color=hot?'255,152,58':'117,177,255'
+ let age=(now-born)/1300,flash=age<1&&i==range.value&&!reduced?1-age:0
+ let r=(i===0?4:1.7+i%3*.42)*Math.sqrt(s)*(selected?1.36:1)*(1+flash+(reduced?0:.07*Math.sin(now*.0017+i)))
+ if(pixel){sprite(c,x,y,r,i,selected,now);r*=2.6}else{glow(c,x,y,r*11,color,.27);glow(c,x,y,r*6,color,.68);glow(c,x,y,r*2.6,color,1)
+ c.fillStyle='#fff9ea';c.beginPath();c.arc(x,y,r*.73,0,7);c.fill()
+ for(let a of [0,Math.PI/2]){c.save();c.translate(x,y);c.rotate(a);c.scale(1,.022);glow(c,0,0,r*9,color,.92);c.restore()}
+ if(selected||flash){c.beginPath();c.arc(x,y,16+flash*42,0,7);c.strokeStyle='#ffdb96aa';c.stroke()}
+ }if(ambient)return
+ let label=stars[i][0];c.font=pixel?"bold 14px monospace":(i===0?'17px Georgia':'13px system-ui');let l=c.measureText(label).width/2
+ if(!selected&&labels.some(([a,b,L])=>Math.abs(x-a)<L+l+12&&Math.abs(y-b)<30))return
+ labels.push([x,y,l]);c.textAlign='center';c.fillStyle=hot?'#ffe4b8':'#e1ecff';c.shadowBlur=pixel?3:6;c.shadowColor='#000';c.fillText(label,x,y+r+21);c.shadowBlur=0
+ })
+ 
+}
+
+let tilt=12,running=!reduced,time=0,last=0,dragStart,flashAt=-3000
+const rig=$('rig'),stage=$('stage'),raw=$('raw')
+function update(){
+ const a=+$('angle').value,l=+$('room').value,b=+$('bright').value
+ rig.style.transform='rotateX('+(-tilt)+'deg) rotateY('+(-a)+'deg)'
+ stage.style.setProperty('--light',l/110)
+ $('deg').value=a+'°';$('lux').value=l+'%';$('power').value=b+'%'
+ canvas.style.opacity=raw.hidden?(b/100)*(.96-l*.005)*(1-Math.abs(a)*.007):b/100
+ $('pause').textContent=running?'Pause':'Resume'
+}
+function mode(isRaw){
+ raw.hidden=!isRaw;rig.hidden=isRaw
+ if(isRaw)raw.append(canvas);else rig.insertBefore(canvas,rig.lastElementChild)
+ $('glass').classList.toggle('active',!isRaw);$('tft').classList.toggle('active',isRaw)
+ $('angle').disabled=$('room').disabled=isRaw
+ $('tip').textContent=isRaw?'Source frame · 240 × 240 preview':'Drag to change your viewing angle'
+ update()
+}
+$('glass').onclick=()=>mode(false);$('tft').onclick=()=>mode(true)
+$('pause').onclick=()=>{running=!running;update()}
+$('resetBtn').onclick=()=>{tilt=12;for(const id in layers)if(!layers[id])$(id).click();$('angle').value=20;$('room').value=12;$('bright').value=95;time=0;flashAt=-3000;mode(false)}
+$('birth').onclick=()=>{flashAt=time;running=true;update()}
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);dragStart=[e.clientX,e.clientY,+$('angle').value,tilt]}
+stage.onpointermove=e=>{if(!dragStart||!raw.hidden)return
+ $('angle').value=dragStart[2]-(e.clientX-dragStart[0])*.25;tilt=Math.max(0,Math.min(32,dragStart[3]+(e.clientY-dragStart[1])*.18));update()}
+stage.onpointerup=stage.onpointercancel=()=>dragStart=null
+document.oninput=update
+function loop(t){if(!showing){last=t;requestAnimationFrame(loop);return}
+ if(t-last>=40||!last){
+ if(running)time+=Math.min(80,t-last)
+ last=t;yaw=time*.00012;pitch=.28*Math.sin(time*.00016);born=flashAt;frame(time)
+ }
+ requestAnimationFrame(loop)
+}
+resize();ambient=true;update();loop(0)
+</script></html>
